@@ -24,7 +24,7 @@
 | 手机端实测（620×460，6 块，CPU fp16 4 线程） | 35.540 dB / 1.5–1.7 s |
 | 手机端同图 fp32 对照 | 35.523 dB / 2.6 s |
 
-> 端侧 fp16 需要配合第 5 节的分层池化改写，否则会掉到 28 dB 级。Vulkan fp16 准确但更慢（378 vs 238 ms/块），NNAPI 不支持 LayerNorm。详细取舍见 `docs/QNN云机转换维护.md` 10.5 节。
+> 端侧 fp16 需要配合第 5 节的分层池化改写，否则会掉到 28 dB 级。
 
 ---
 
@@ -97,6 +97,4 @@ ONNX 图中对应 **36 个 `GlobalAveragePool`**（每个 NAFBlock 一个）。
 | 分层池化 fp16 vs fp32 | 66.48 dB（等价） |
 | 单块耗时（CPU fp16） | 237.8 ms（fp32 为 386.5 ms） |
 | 整图 620×460 六块 | 1.5–1.7 s，PSNR 35.540 dB |
-
-改写脚本与完整报告见 `S/wxnet_port/`（`scripts/01_patch_hier_pool.py`、`WXNET_移植验证报告.md`）。
 
